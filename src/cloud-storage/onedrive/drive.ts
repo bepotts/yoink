@@ -155,7 +155,7 @@ export async function uploadOneDriveFile(
       throw new Error('Invalid OneDrive upload session.');
     sessionUrl = session.uploadUrl;
     const buffer = Buffer.alloc(CHUNK_SIZE);
-    for (let offset = 0; offset < metadata.size; ) {
+    for (let offset = 0; offset < metadata.size;) {
       const length = Math.min(CHUNK_SIZE, metadata.size - offset);
       const { bytesRead } = await file.read(buffer, 0, length, offset);
       if (bytesRead !== length)
