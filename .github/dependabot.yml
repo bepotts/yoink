@@ -9,6 +9,10 @@ updates:
       time: '09:00'
       timezone: 'America/New_York'
     open-pull-requests-limit: 10
+    # Upgrade React's Sentry SDK manually to match Electron's bundled SDK version.
+    ignore:
+      - dependency-name: '@sentry/react'
+        versions: ['>11.16.0']
     groups:
       minor-and-patch:
         patterns:
